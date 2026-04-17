@@ -1,74 +1,75 @@
 # Mini Proxy Detector
 
-A polished Python network analysis tool that compares domain and direct IP responses to identify potential proxy/CDN behavior.
+A small Python tool for checking whether a website or IP looks like it is sitting behind a proxy/CDN.
 
-## Features
+I built this to compare how a domain responds versus the direct IP response, then use response headers and status differences to flag proxy-like behavior.
 
-- Probes both domain and direct IP endpoints for each target
-- Resolves domains to IP addresses and compares response differences
-- Detects proxy/CDN indicators using multiple HTTP headers
-- Calculates a confidence score (0–1) for each target
-- Prints a clean terminal summary table
-- Saves structured JSON results when requested
-- Handles timeouts, DNS failures, and unreachable hosts gracefully
+## What it does
 
-## Project Structure
+- Resolves domains to IP addresses
+- Probes both the domain name and the direct IP
+- Reads HTTP headers that often appear on CDNs or proxies
+- Scores each target with a confidence value
+- Shows results in a simple table and can export JSON
+- Keeps running even when some targets fail
 
-- `main.py` — CLI entry point
-- `detector.py` — request and detection logic
-- `utils.py` — helpers for target loading, DNS resolution, and JSON output
-- `requirements.txt` — Python dependency list
-- `README.md` — usage instructions and feature overview
+## What’s included
+
+- `main.py` — command-line interface
+- `detector.py` — scanning and detection logic
+- `utils.py` — file loading, DNS resolution, JSON writing, and formatting helpers
+- `requirements.txt` — required Python package
+- `README.md` — what you’re reading now
 
 ## Requirements
 
-- Python 3.8+
+- Python 3.8 or newer
 - `httpx`
 
-## Installation
+## Setup
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-## Usage
+## How to use
 
-Scan domains and/or IP addresses directly:
+Scan a few targets directly:
 
 ```bash
 python main.py example.com 1.1.1.1 google.com
 ```
 
-Scan targets from a file:
+Scan from a file:
 
 ```bash
 python main.py --file targets.txt
 ```
 
-Save structured JSON output:
+Save results to JSON:
 
 ```bash
 python main.py --file targets.txt --output results.json
 ```
 
-Control concurrency and timeout:
+Adjust the scan behavior:
 
 ```bash
 python main.py --concurrency 8 --timeout 6
 ```
 
-## Output Fields
+## What the output means
 
-- `Target` — original domain or IP provided by the user
-- `Resolved IP` — first resolved IP for the domain
+- `Target` — the value you typed in
+- `Resolved IP` — the first IP address found for a domain
 - `Domain` / `IP` — HTTP status codes from each probe
-- `Classification` — likelihood of proxy/CDN behavior
-- `Confidence` — score from 0.00 to 1.00
-- `Reason` — main detection signal or mismatch explanation
+- `Classification` — how likely the target is behind a proxy/CDN
+- `Confidence` — a score from 0.00 to 1.00
+- `Reason` — the main signal found during the check
 
-## Detection Logic
+## How detection works
 
-The tool looks for proxy/CDN signals such as:
+The tool looks for headers and response patterns like:
 
 - `Via`
 - `X-Forwarded-For`
@@ -77,12 +78,9 @@ The tool looks for proxy/CDN signals such as:
 - `X-Cache`
 - `CF-Ray`
 - `CF-Cache-Status`
-- `Server` values matching known CDN/proxy providers
+- `Server` values that match known CDN/proxy providers
 
-It also compares domain and direct IP probes to detect:
-
-- mismatched status codes
-- different header values between the two paths
+It also checks whether the domain and the direct IP behave differently, for example if they return different status codes or headers.
 
 ## Example
 
@@ -90,7 +88,7 @@ It also compares domain and direct IP probes to detect:
 python main.py example.com --output scan.json
 ```
 
-Sample table output:
+Expected console output looks like:
 
 ```
 Target | Resolved IP | Domain | IP | Classification | Confidence | Reason
@@ -100,6 +98,6 @@ example.com | 93.184.216.34 | 200 | 200 | Likely Proxy/CDN | 0.78 | CF-Ray heade
 
 ## Notes
 
-- The tool is meant for basic network behavior analysis, not for definitive security classification.
-- Direct IP requests may behave differently depending on the server configuration and host header handling.
-- TLS verification is disabled for direct probes to allow IP-based HTTPS comparisons.
+- This is a lightweight analysis tool, not a replacement for deep security testing.
+- Direct IP probes may behave differently depending on how the server handles host headers.
+- The tool disables HTTPS verification for direct IP checks so it can compare IP responses even when the certificate does not match.
