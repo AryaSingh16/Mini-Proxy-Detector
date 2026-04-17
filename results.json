@@ -1,0 +1,145 @@
+[
+  {
+    "target": "example.com",
+    "is_ip_target": false,
+    "resolved_ips": [
+      "104.20.23.154",
+      "172.66.147.243"
+    ],
+    "domain_probe": {
+      "destination": "example.com",
+      "host_header": "example.com",
+      "scheme": "https",
+      "status_code": 200,
+      "reason": "OK",
+      "headers": {
+        "via": "",
+        "x-forwarded-for": "",
+        "x-forwarded-host": "",
+        "x-real-ip": "",
+        "x-cache": "",
+        "cf-ray": "9edd54c28c42285b-MAA",
+        "cf-cache-status": "HIT",
+        "server": "cloudflare",
+        "cache-control": "",
+        "x-powered-by": ""
+      },
+      "error": null
+    },
+    "ip_probe": {
+      "destination": "104.20.23.154",
+      "host_header": "example.com",
+      "scheme": "http",
+      "status_code": 200,
+      "reason": "OK",
+      "headers": {
+        "via": "",
+        "x-forwarded-for": "",
+        "x-forwarded-host": "",
+        "x-real-ip": "",
+        "x-cache": "",
+        "cf-ray": "9edd54c44cd07fa9-MAA",
+        "cf-cache-status": "HIT",
+        "server": "cloudflare",
+        "cache-control": "",
+        "x-powered-by": ""
+      },
+      "error": null
+    },
+    "classification": "Likely Proxy/CDN",
+    "confidence": 0.86,
+    "reasons": [
+      "CF-Ray header indicates Cloudflare edge infrastructure.",
+      "CF-Cache-Status header indicates Cloudflare CDN caching.",
+      "Server header contains proxy/CDN keyword: cloudflare.",
+      "Direct IP: CF-Ray header indicates Cloudflare edge infrastructure.",
+      "Direct IP: CF-Cache-Status header indicates Cloudflare CDN caching.",
+      "Direct IP: Server header contains proxy/CDN keyword: cloudflare.",
+      "cf-ray header differs between domain and direct IP."
+    ]
+  },
+  {
+    "target": "1.1.1.1",
+    "is_ip_target": true,
+    "resolved_ips": [
+      "1.1.1.1"
+    ],
+    "domain_probe": {
+      "destination": "1.1.1.1",
+      "host_header": null,
+      "scheme": "https",
+      "status_code": 404,
+      "reason": "Not Found",
+      "headers": {
+        "via": "",
+        "x-forwarded-for": "",
+        "x-forwarded-host": "",
+        "x-real-ip": "",
+        "x-cache": "",
+        "cf-ray": "9edd54c33cc3abec-MAA",
+        "cf-cache-status": "",
+        "server": "cloudflare",
+        "cache-control": "no-store",
+        "x-powered-by": ""
+      },
+      "error": null
+    },
+    "ip_probe": null,
+    "classification": "Possible Proxy/CDN",
+    "confidence": 0.36,
+    "reasons": [
+      "CF-Ray header indicates Cloudflare edge infrastructure.",
+      "Server header contains proxy/CDN keyword: cloudflare."
+    ]
+  },
+  {
+    "target": "google.com",
+    "is_ip_target": false,
+    "resolved_ips": [
+      "142.251.220.110"
+    ],
+    "domain_probe": {
+      "destination": "google.com",
+      "host_header": "google.com",
+      "scheme": "https",
+      "status_code": 200,
+      "reason": "OK",
+      "headers": {
+        "via": "",
+        "x-forwarded-for": "",
+        "x-forwarded-host": "",
+        "x-real-ip": "",
+        "x-cache": "",
+        "cf-ray": "",
+        "cf-cache-status": "",
+        "server": "gws",
+        "cache-control": "private, max-age=0",
+        "x-powered-by": ""
+      },
+      "error": null
+    },
+    "ip_probe": {
+      "destination": "142.251.220.110",
+      "host_header": "google.com",
+      "scheme": "https",
+      "status_code": 200,
+      "reason": "OK",
+      "headers": {
+        "via": "",
+        "x-forwarded-for": "",
+        "x-forwarded-host": "",
+        "x-real-ip": "",
+        "x-cache": "",
+        "cf-ray": "",
+        "cf-cache-status": "",
+        "server": "gws",
+        "cache-control": "private, max-age=0",
+        "x-powered-by": ""
+      },
+      "error": null
+    },
+    "classification": "No Proxy/CDN Detected",
+    "confidence": 0.0,
+    "reasons": []
+  }
+]
